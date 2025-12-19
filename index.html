@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanon Banana Prompt Architect V12 (Full Data & Natural Vibe)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #f0fdfa; }
+        .glass-panel { background: white; border: 1px solid #ccfbf1; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border-radius: 1rem; }
+        .code-font { font-family: 'JetBrains Mono', monospace; }
+        .gradient-header { background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        select, input[type="text"] { transition: all 0.2s; }
+        select:focus, input:focus { ring: 2px; ring-color: #0d9488; outline: none; border-color: #0d9488; }
+        .toggle-checkbox:checked { right: 0; border-color: #68D391; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #68D391; }
+        /* Scrollbar */
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-teal-50 min-h-screen p-6">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold gradient-header mb-2">Prompt Architect V12.0</h1>
+            <p class="text-teal-700 font-medium">Full Body | 100% Real Options | Natural UGC Review Style</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="space-y-6">
+                <div class="glass-panel p-6 border-l-4 border-teal-600">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">🛡️ 1. กฎเหล็กสินค้า (Product Fidelity 100%)</h2>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div><label class="block text-sm font-bold text-gray-700 mb-1">อัปโหลดรูปสินค้า (บังคับ)</label><input type="file" id="fileProduct" class="w-full text-sm border rounded-lg p-2 bg-white"></div>
+                        <div><label class="block text-sm font-bold text-gray-700 mb-1">อัปโหลดรูปนางแบบ (Reference Pose)</label><input type="file" id="fileModel" class="w-full text-sm border rounded-lg p-2 bg-white"></div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">📦 2. รายละเอียด & ฉากหลัง</h2>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <input type="text" id="productName" placeholder="ชื่อสินค้า" class="border p-3 rounded-lg w-full text-sm">
+                        <input type="text" id="productDetail" placeholder="รายละเอียดสินค้า" class="border p-3 rounded-lg w-full text-sm">
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-xs font-bold text-gray-500 uppercase mb-1">เลือกคาแรคเตอร์ (100 แบบ)</label><select id="modelType" class="w-full border p-2 rounded-lg bg-white text-sm cursor-pointer custom-scroll"></select></div>
+                            <div><label class="block text-xs font-bold text-gray-500 uppercase mb-1">ท่าทาง (Action)</label><input type="text" id="actionPose" placeholder="เช่น ถือสินค้า" class="w-full border p-2 rounded-lg text-sm"></div>
+                        </div>
+
+                        <div class="bg-teal-50 p-4 rounded-xl border border-teal-100">
+                            <label class="block text-sm font-bold text-teal-800 uppercase mb-2">🏞️ ฉากหลัง (เลือก 200 แบบ / พิมพ์เอง / สุ่ม)</label>
+                            <select id="bgSelect" onchange="updateBgInput()" class="w-full border p-2 rounded-lg bg-white text-sm mb-2 text-gray-700 custom-scroll">
+                                <option value="">-- เลือกจากรายการ 200 แบบ --</option>
+                            </select>
+                            <div class="flex gap-2">
+                                <input type="text" id="bgInput" placeholder="พิมพ์ฉากหลังเอง หรือกดสุ่ม..." class="flex-1 border p-2 rounded-lg text-sm bg-white">
+                                <button onclick="randomBackground()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition shadow-sm">🎲 สุ่ม</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-xs font-bold text-gray-500 uppercase mb-1">โทนแสง (100 แบบ)</label><select id="lighting" class="w-full border p-2 rounded-lg bg-white text-sm custom-scroll"></select></div>
+                            <div><label class="block text-xs font-bold text-gray-500 uppercase mb-1">เอฟเฟคภาพ (100 แบบ)</label><select id="effects" class="w-full border p-2 rounded-lg bg-white text-sm custom-scroll"></select></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 border-l-4 border-purple-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-purple-900">🎨 3. ข้อความบนรูป (Text Overlay)</h2>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="enableText" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300" onchange="toggleTextSection()">
+                            <label for="enableText" class="ml-2 text-sm font-bold text-gray-700 cursor-pointer">เปิดใช้งาน</label>
+                        </div>
+                    </div>
+                    <div id="textControls" class="opacity-50 pointer-events-none transition-all duration-300">
+                        <input type="text" id="headline" placeholder="พิมพ์ข้อความที่นี่" class="w-full border-2 border-purple-100 p-3 rounded-lg font-bold text-purple-900 mb-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-xs font-bold text-gray-500 uppercase mb-1">ฟอนต์ (100 แบบ - ไทย)</label><select id="fontStyle" class="w-full border p-2 rounded-lg bg-white text-sm custom-scroll"></select></div>
+                            <div><label class="block text-xs font-bold text-gray-500 uppercase mb-1">เอฟเฟคข้อความ (100 แบบ - ไทย)</label><select id="textEffect" class="w-full border p-2 rounded-lg bg-white text-sm custom-scroll"></select></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                         <label class="block text-xs font-bold text-gray-500 uppercase mb-1">สัดส่วนภาพ</label>
+                        <select id="aspectRatio" class="w-full border p-2 rounded-lg bg-white text-sm">
+                            <option value="9:16">📱 แนวตั้ง TikTok (9:16)</option>
+                            <option value="1:1">🟦 จัตุรัส IG (1:1)</option>
+                            <option value="16:9">📺 แนวนอน YouTube (16:9)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="generateGodPrompt()" class="w-full py-4 bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-bold rounded-xl shadow-xl transform transition hover:scale-[1.01] text-lg">
+                    ⚡ สร้าง JSON Prompt (V12 Perfect)
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div class="glass-panel p-6 bg-slate-900 border-slate-800 h-full flex flex-col">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold text-teal-400">📜 JSON Output</h2>
+                        <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded border border-slate-700">Strict Fidelity & Full Body</span>
+                    </div>
+                    <div class="relative flex-1">
+                        <textarea id="jsonOutput" class="w-full h-[800px] bg-transparent text-green-400 code-font text-xs p-2 focus:outline-none resize-none custom-scroll" readonly>// รอคำสั่ง Generate...</textarea>
+                        <button onclick="copyToClipboard()" class="absolute top-2 right-2 bg-white/10 hover:bg-white/20 text-white text-xs px-3 py-1.5 rounded border border-white/10 backdrop-blur-sm">Copy Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================================================================
+        // 1. COMPLETE REAL DATABASE (ข้อมูลครบถ้วน 100% ไม่มีตัดทอน)
+        // ==================================================================
+
+        // 1. Models (100 Items)
+        const modelsDB = [
+            {t:"-- เลือกคาแรคเตอร์ --", v:""},
+            {t:"1. หญิงไทย วัยรุ่น ยิ้มสดใส", v:"(Thai teenage girl:1.3), cheerful smile"},{t:"2. หญิงไทย ลุคนักศึกษา", v:"(Thai university student girl:1.3), uniform"},{t:"3. หญิงไทย วัยทำงาน", v:"(Thai working woman:1.3), smart casual"},{t:"4. หญิงไทย ลุคไฮโซ", v:"(Thai luxury woman:1.3), elegant dress"},
+            {t:"5. ลูกครึ่งไทย-ฝรั่ง", v:"(Half Thai-Western woman:1.3)"},{t:"6. ชายไทย วัยรุ่น", v:"(Thai teenage boy:1.3), handsome"},{t:"7. ชายไทย ลุคโอปป้า", v:"(Thai man Korean style:1.3)"},{t:"8. ชายไทย วัยทำงาน", v:"(Thai businessman:1.3)"},
+            {t:"9. ชายไทย ลุคเซอร์", v:"(Thai man with beard:1.3)"},{t:"10. ชายไทย นักกล้าม", v:"(Thai fitness man:1.3)"},{t:"11. นักเรียนไทย (หญิง)", v:"(Thai high school girl:1.3), pigtails"},{t:"12. นักเรียนไทย (ชาย)", v:"(Thai high school boy:1.3)"},
+            {t:"13. คุณแม่ยังสาว", v:"(Young mother:1.3)"},{t:"14. คุณยายใจดี", v:"(Grandmother:1.3)"},{t:"15. คุณตา", v:"(Grandfather:1.3)"},{t:"16. เด็กหญิงตัวน้อย", v:"(Little girl:1.3)"},{t:"17. เด็กชายจอมซน", v:"(Little boy:1.3)"},
+            {t:"18. พนักงานออฟฟิศหญิง", v:"(Office lady:1.3)"},{t:"19. พนักงานออฟฟิศชาย", v:"(Office man:1.3)"},{t:"20. แม่ค้าออนไลน์", v:"(Online seller woman:1.3)"},
+            // Asian & International
+            {t:"21. หญิงเกาหลี ไอดอล", v:"(Korean K-Pop idol:1.3)"},{t:"22. หญิงจีน ลุคหมวย", v:"(Chinese fashion model:1.3)"},{t:"23. หญิงญี่ปุ่น คาวาอี้", v:"(Japanese girl:1.3)"},{t:"24. หญิงเวียดนาม", v:"(Vietnamese woman:1.3)"},{t:"25. หญิงอินเดีย", v:"(Indian woman:1.3)"},
+            {t:"26. หมอ (หญิง)", v:"(Female doctor:1.3)"},{t:"27. หมอ (ชาย)", v:"(Male doctor:1.3)"},{t:"28. พยาบาล", v:"(Nurse:1.3)"},{t:"29. เชฟ (หญิง)", v:"(Female chef:1.3)"},{t:"30. เชฟ (ชาย)", v:"(Male chef:1.3)"},
+            {t:"31. วิศวกร", v:"(Engineer:1.3)"},{t:"32. สถาปนิก", v:"(Architect:1.3)"},{t:"33. นักธุรกิจหญิง", v:"(Businesswoman:1.3)"},{t:"34. นักธุรกิจชาย", v:"(Businessman:1.3)"},{t:"35. ครู/อาจารย์", v:"(Teacher:1.3)"},
+            {t:"36. นักวิทยาศาสตร์", v:"(Scientist:1.3)"},{t:"37. ช่างแต่งหน้า", v:"(Makeup artist:1.3)"},{t:"38. ช่างทำผม", v:"(Hairdresser:1.3)"},{t:"39. เทรนเนอร์ฟิตเนส", v:"(Fitness trainer:1.3)"},{t:"40. บาริสต้า", v:"(Barista:1.3)"},
+            // Fashion & Lifestyle
+            {t:"41. บิวตี้บล็อกเกอร์", v:"(Beauty blogger:1.3)"},{t:"42. แฟชั่นนิสต้า", v:"(Fashionista:1.3)"},{t:"43. ฮิปสเตอร์", v:"(Hipster:1.3)"},{t:"44. สตรีทสไตล์", v:"(Streetwear model:1.3)"},{t:"45. มินิมอลสไตล์", v:"(Minimalist style woman:1.3)"},
+            {t:"46. โบฮีเมียน", v:"(Bohemian woman:1.3)"},{t:"47. ร็อคเกอร์สาว", v:"(Rock style girl:1.3)"},{t:"48. สาวแว่น", v:"(Girl with glasses:1.3)"},{t:"49. สาวผมสั้น", v:"(Short hair woman:1.3)"},{t:"50. สาวผมยาวดัดลอน", v:"(Long curly hair woman:1.3)"},
+            // Diversity
+            {t:"51. นางแบบผิวสี", v:"(Black woman:1.3)"},{t:"52. นางแบบผมบลอนด์", v:"(Blonde woman:1.3)"},{t:"53. นางแบบผมแดง", v:"(Redhead woman:1.3)"},{t:"54. นางแบบพลัสไซส์", v:"(Plus size model:1.3)"},{t:"55. หญิงมุสลิม (ฮิญาบ)", v:"(Muslim woman:1.3)"},
+            {t:"56. ชายผิวดำ", v:"(Black man:1.3)"},{t:"57. ชายผมบลอนด์", v:"(Blonde man:1.3)"},{t:"58. ชายอาหรับ", v:"(Arab man:1.3)"},{t:"59. หญิงลาติน", v:"(Latina woman:1.3)"},{t:"60. ผู้สูงอายุ (แฟชั่น)", v:"(Senior fashion model:1.3)"},
+            // Body Parts
+            {t:"61. เฉพาะมือ (หญิง) ทาเล็บ", v:"(Close-up manicured hands:1.4)"},{t:"62. เฉพาะมือ (หญิง) ผิวใส", v:"(Close-up soft hands:1.4)"},{t:"63. เฉพาะมือ (ชาย)", v:"(Close-up male hands:1.4)"},{t:"64. เฉพาะปาก (ทาลิป)", v:"(Close-up lips:1.4)"},{t:"65. เฉพาะตา", v:"(Close-up eyes:1.4)"},
+            {t:"66. เน้นผิวหน้า", v:"(Close-up face skin:1.4)"},{t:"67. เน้นเส้นผม", v:"(Close-up hair texture:1.4)"},{t:"68. เน้นขาเรียว", v:"(Beautiful legs:1.4)"},{t:"69. เน้นแผ่นหลัง", v:"(Beautiful back:1.4)"},{t:"70. เน้นรูปร่างเงา", v:"(Silhouette body:1.4)"},
+            // Fantasy/Pets
+            {t:"71. แมว (น่ารัก)", v:"(Cute cat:1.4)"},{t:"72. สุนัข (โกลเด้น)", v:"(Golden Retriever:1.4)"},{t:"73. สุนัข (ไซบีเรียน)", v:"(Husky dog:1.4)"},{t:"74. กระต่าย", v:"(Cute rabbit:1.4)"},{t:"75. หุ่นยนต์ AI (หญิง)", v:"(Female Android AI:1.3)"},
+            {t:"76. หุ่นยนต์ AI (ชาย)", v:"(Male Android AI:1.3)"},{t:"77. เอลฟ์", v:"(Elf character:1.3)"},{t:"78. นางฟ้า", v:"(Fairy character:1.3)"},{t:"79. การ์ตูน 3D Pixar", v:"(3D Pixar style character:1.3)"},{t:"80. การ์ตูน อนิเมะ", v:"(Anime character:1.3)"},
+            // Occupations 2
+            {t:"81. เกมเมอร์ (ชาย)", v:"(Male gamer:1.3)"},{t:"82. ยูทูบเบอร์", v:"(Vlogger:1.3)"},{t:"83. ช่างภาพ", v:"(Photographer:1.3)"},{t:"84. นักดนตรี", v:"(Musician:1.3)"},{t:"85. ศิลปิน", v:"(Artist:1.3)"},
+            {t:"86. นักเดินทาง", v:"(Traveler:1.3)"},{t:"87. คนขับรถ", v:"(Driver:1.3)"},{t:"88. ชาวสวน", v:"(Gardener:1.3)"},{t:"89. นักเรียนนอก", v:"(International student:1.3)"},{t:"90. เจ้าสาว", v:"(Bride:1.3)"},
+            {t:"91. เจ้าบ่าว", v:"(Groom:1.3)"},{t:"92. ปาร์ตี้เกิร์ล", v:"(Party girl:1.3)"},{t:"93. สาวชุดไทย", v:"(Woman in Thai traditional dress:1.3)"},{t:"94. หนุ่มชุดไทย", v:"(Man in Thai traditional dress:1.3)"},{t:"95. ซานตี้", v:"(Santa girl:1.3)"},
+            {t:"96. ผี (ฮาโลวีน)", v:"(Halloween costume:1.3)"},{t:"97. ไม่มีคน (เน้นสินค้า)", v:"(No human:1.5)"},{t:"98. ไม่มีคน (ลอยตัว)", v:"(Floating product:1.5)"},{t:"99. ไม่มีคน (บนโต๊ะ)", v:"(Product on table:1.5)"},{t:"100. ไม่มีคน (บนแท่น)", v:"(Product on podium:1.5)"}
+        ];
+
+        // 200 Backgrounds (Full List)
+        const backgroundsDB = [
+            // Studio
+            {t:"1. สตูดิโอฉากขาวสะอาด", v:"Clean white studio background"},{t:"2. สตูดิโอชมพูพาสเทล", v:"Soft pastel pink studio background"},{t:"3. สตูดิโอฟ้าพาสเทล", v:"Soft pastel blue studio background"},{t:"4. สตูดิโอสีดำหรู", v:"Luxury black studio background"},{t:"5. ฉากเขียวมินต์", v:"Mint green background"},
+            {t:"6. ไล่เฉดสีรุ้ง", v:"Rainbow gradient background"},{t:"7. สีทองเมทัลลิก", v:"Metallic gold background"},{t:"8. สีเงินสว่าง", v:"Silver metallic background"},{t:"9. สตูดิโอไฟนีออน", v:"Neon light studio background"},{t:"10. กระดาษยับ", v:"Crumpled paper texture background"},
+            {t:"11. ผ้าไหม", v:"Silk fabric background"},{t:"12. กำแพงอิฐขาว", v:"White brick wall background"},{t:"13. ปูนเปลือย", v:"Concrete loft wall background"},{t:"14. ไม้ระแนง", v:"Wooden slat wall background"},{t:"15. มินิมอล", v:"Minimalist studio interior"},
+            {t:"16. โฮโลแกรม", v:"Holographic foil background"},{t:"17. สีครีมอุ่น", v:"Warm cream color background"},{t:"18. ม่วงลาเวนเดอร์", v:"Lavender purple background"},{t:"19. สีส้มสด", v:"Vibrant orange background"},{t:"20. สีเทาเข้ม", v:"Dark grey professional background"},
+            // Indoor
+            {t:"21. ห้องนอนมินิมอล", v:"Minimalist bedroom"},{t:"22. ห้องนอนหรู", v:"Luxury bedroom night"},{t:"23. ห้องนั่งเล่นโมเดิร์น", v:"Modern living room"},{t:"24. ห้องนั่งเล่นญี่ปุ่น", v:"Japanese living room"},{t:"25. ห้องครัวขาว", v:"Clean white kitchen"},
+            {t:"26. เคาน์เตอร์หินอ่อน", v:"Marble kitchen counter"},{t:"27. ห้องน้ำหรู", v:"Luxury bathroom"},{t:"28. หน้ากระจกแต่งตัว", v:"Vanity mirror"},{t:"29. บนเตียงนอน", v:"Cozy bed sheets"},{t:"30. โต๊ะทำงาน", v:"Home office desk"},
+            {t:"31. ห้องสมุด", v:"Home library"},{t:"32. Walk-in Closet", v:"Luxury walk-in closet"},{t:"33. ระเบียงคอนโด", v:"Condo balcony"},{t:"34. มุมโซฟา", v:"Velvet sofa corner"},{t:"35. ห้องทานอาหาร", v:"Dining room"},
+            {t:"36. ห้องเด็กเล่น", v:"Kid playroom"},{t:"37. หน้าต่างรับแสง", v:"Sunlight window"},{t:"38. ห้องซักล้าง", v:"Laundry room"},{t:"39. มุมต้นไม้", v:"Indoor plant corner"},{t:"40. ห้องวินเทจ", v:"Vintage room"},
+            // Commercial
+            {t:"41. คาเฟ่เกาหลี", v:"Korean cafe"},{t:"42. คาเฟ่ลอฟท์", v:"Industrial cafe"},{t:"43. คาเฟ่ดอกไม้", v:"Floral cafe"},{t:"44. บาร์กาแฟ", v:"Coffee bar"},{t:"45. ร้านเบเกอรี่", v:"Bakery shop"},
+            {t:"46. ซูเปอร์มาร์เก็ต", v:"Supermarket"},{t:"47. มินิมาร์ท", v:"Convenience store"},{t:"48. ห้างสรรพสินค้า", v:"Shopping mall"},{t:"49. ร้านเครื่องสำอาง", v:"Cosmetic store"},{t:"50. ร้านเสื้อผ้า", v:"Fashion boutique"},
+            {t:"51. ออฟฟิศ", v:"Modern office"},{t:"52. ห้องประชุม", v:"Meeting room"},{t:"53. Co-working", v:"Co-working space"},{t:"54. ยิม", v:"Gym fitness"},{t:"55. สตูดิโอโยคะ", v:"Yoga studio"},
+            {t:"56. คลินิก", v:"Beauty clinic"},{t:"57. ร้านทำเล็บ", v:"Nail salon"},{t:"58. สปา", v:"Spa interior"},{t:"59. โรงแรม 5 ดาว", v:"Hotel lobby"},{t:"60. ทางเดินโรงแรม", v:"Hotel corridor"},
+            // Outdoor
+            {t:"61. ชายหาด", v:"White sand beach"},{t:"62. ทะเลตอนเย็น", v:"Beach sunset"},{t:"63. สวนสาธารณะ", v:"Green park"},{t:"64. ทุ่งดอกไม้", v:"Flower field"},{t:"65. ทุ่งหญ้า", v:"Savanna field"},
+            {t:"66. ป่าธรรมชาติ", v:"Natural forest"},{t:"67. ริมแม่น้ำ", v:"River side"},{t:"68. น้ำตก", v:"Waterfall"},{t:"69. ภูเขา", v:"Mountain peak"},{t:"70. ดาดฟ้าตึก", v:"Rooftop city view"},
+            {t:"71. ถนนคนเดิน", v:"Walking street"},{t:"72. เมืองเก่า", v:"Old town street"},{t:"73. สวนญี่ปุ่น", v:"Japanese garden"},{t:"74. สวนอังกฤษ", v:"English garden"},{t:"75. ริมสระว่ายน้ำ", v:"Pool side"},
+            {t:"76. Infinity Pool", v:"Infinity pool"},{t:"77. สนามเทนนิส", v:"Tennis court"},{t:"78. สนามกอล์ฟ", v:"Golf course"},{t:"79. ลานสเก็ต", v:"Skate park"},{t:"80. แคมป์ปิ้ง", v:"Camping site"},
+            {t:"81. ทะเลทราย", v:"Desert dunes"},{t:"82. ทุ่งลาเวนเดอร์", v:"Lavender field"},{t:"83. ไร่ชา", v:"Tea plantation"},{t:"84. สวนสนุก", v:"Amusement park"},{t:"85. ชิงช้าสวรรค์", v:"Ferris wheel"},
+            {t:"86. ตลาดนัด", v:"Night market"},{t:"87. ถนนนีออน", v:"Cyberpunk street"},{t:"88. สะพาน", v:"River bridge"},{t:"89. ท่าเรือ", v:"Yacht marina"},{t:"90. สนามบิน", v:"Airport terminal"},
+            {t:"91. สถานีรถไฟ", v:"Train station"},{t:"92. ในรถหรู", v:"Luxury car interior"},{t:"93. หน้ารถสปอร์ต", v:"Sports car exterior"},{t:"94. ป้ายรถเมล์", v:"Bus stop"},{t:"95. กำแพงกราฟฟิตี้", v:"Graffiti wall"},
+            {t:"96. สวนหลังบ้าน", v:"Backyard"},{t:"97. คอนเสิร์ต", v:"Music festival"},{t:"98. หิมะ", v:"Snow landscape"},{t:"99. ใบไม้ร่วง", v:"Autumn leaves"},{t:"100. ซากุระ", v:"Cherry blossoms"},
+            // Texture
+            {t:"101. โบเก้", v:"Bokeh lights"},{t:"102. หินอ่อนขาว", v:"White marble"},{t:"103. หินอ่อนดำ", v:"Black marble"},{t:"104. ไม้", v:"Wood texture"},{t:"105. คอนกรีต", v:"Concrete texture"},
+            {t:"106. กำมะหยี่", v:"Velvet fabric"},{t:"107. ซาติน", v:"Satin fabric"},{t:"108. ผิวน้ำ", v:"Water ripples"},{t:"109. ทราย", v:"Sand texture"},{t:"110. ทองคำ", v:"Gold texture"},
+            {t:"111. เพชร", v:"Diamond texture"},{t:"112. หนัง", v:"Leather texture"},{t:"113. ขนสัตว์", v:"Fur texture"},{t:"114. เรขาคณิต", v:"Geometric pattern"},{t:"115. ลายจุด", v:"Polka dot"},
+            {t:"116. ลายทาง", v:"Stripes"},{t:"117. ควัน", v:"Smoke colors"},{t:"118. สีน้ำ", v:"Watercolor"},{t:"119. สีน้ำมัน", v:"Oil painting"},{t:"120. เลเซอร์", v:"Laser beams"},
+            {t:"121. กลิตเตอร์", v:"Glitter"},{t:"122. ดิสโก้บอล", v:"Disco ball"},{t:"123. ฟองสบู่", v:"Soap bubbles"},{t:"124. ขนนก", v:"Feathers"},{t:"125. กลีบกุหลาบ", v:"Rose petals"},
+            {t:"126. ใบไม้", v:"Tropical leaves"},{t:"127. ก้อนเมฆ", v:"Clouds"},{t:"128. อวกาศ", v:"Galaxy"},{t:"129. แสงเหนือ", v:"Aurora"},{t:"130. ใต้น้ำ", v:"Deep sea"},
+            {t:"131. ไฟ LED", v:"LED strips"},{t:"132. กระจก", v:"Mirror reflection"},{t:"133. ปริซึม", v:"Prism light"},{t:"134. หยดน้ำฝน", v:"Raindrops"},{t:"135. ไอน้ำ", v:"Steam fog"},
+            {t:"136. ไฟเย็น", v:"Sparklers"},{t:"137. คริสตัล", v:"Crystal shards"},{t:"138. ลูกโป่ง", v:"Balloons"},{t:"139. ริบบิ้น", v:"Ribbons"},{t:"140. นสพ.เก่า", v:"Vintage newspaper"},
+            {t:"141. โมเสก", v:"Mosaic tile"},{t:"142. กราฟฟิตี้", v:"Graffiti art"},{t:"143. แผ่นเสียง", v:"Vinyl records"},{t:"144. แผงวงจร", v:"Circuit board"},{t:"145. โซ่", v:"Metal chains"},
+            {t:"146. เชือก", v:"Rope texture"},{t:"147. ตาข่าย", v:"Mesh texture"},{t:"148. ตะแกรง", v:"Metal grid"},{t:"149. ลายคราม", v:"Porcelain"},{t:"150. กระดาษสา", v:"Mulberry paper"},
+            // Fantasy/Misc
+            {t:"151. ปราสาท", v:"Castle"},{t:"152. ป่าเวทมนตร์", v:"Magic forest"},{t:"153. เมืองลอยฟ้า", v:"Floating city"},{t:"154. เมืองอนาคต", v:"Sci-fi city"},{t:"155. ยานอวกาศ", v:"Spaceship"},
+            {t:"156. ห้องแล็บ", v:"Science lab"},{t:"157. ห้องสมุดเวทย์", v:"Magic library"},{t:"158. บัลลังก์ทอง", v:"Golden throne"},{t:"159. กาล่า", v:"Gala event"},{t:"160. พรมแดง", v:"Red carpet"},
+            {t:"161. รันเวย์", v:"Fashion runway"},{t:"162. หลังเวที", v:"Backstage"},{t:"163. สตูดิโอถ่ายภาพ", v:"Photo studio"},{t:"164. กองถ่าย", v:"Movie set"},{t:"165. แกลเลอรี่", v:"Art gallery"},
+            {t:"166. โรงละคร", v:"Theater"},{t:"167. คาสิโน", v:"Casino"},{t:"168. บาร์แจ๊ส", v:"Jazz bar"},{t:"169. ไร่องุ่น", v:"Vineyard"},{t:"170. โรงไวน์", v:"Wine cellar"},
+            {t:"171. สปารีสอร์ท", v:"Resort spa"},{t:"172. วิลล่าริมน้ำ", v:"Water villa"},{t:"173. เรือสำราญ", v:"Cruise ship"},{t:"174. เครื่องบินส่วนตัว", v:"Private jet"},{t:"175. รถลีมูซีน", v:"Limousine"},
+            {t:"176. ตู้เซฟทอง", v:"Gold vault"},{t:"177. กองเงิน", v:"Money pile"},{t:"178. แท่นโชว์", v:"Product podium"},{t:"179. แท่นหิน", v:"Stone podium"},{t:"180. แท่นไม้", v:"Wooden podium"},
+            {t:"181. กรอบรูปหรู", v:"Luxury frame"},{t:"182. ซุ้มดอกไม้", v:"Floral arch"},{t:"183. โต๊ะดินเนอร์", v:"Dining table"},{t:"184. ปิคนิค", v:"Picnic set"},{t:"185. เต็นท์", v:"Glamping tent"},
+            {t:"186. กองไฟ", v:"Campfire"},{t:"187. ท้องฟ้าส้ม", v:"Vanilla sky"},{t:"188. ท้องฟ้าชมพู", v:"Pink sky"},{t:"189. หมอกเช้า", v:"Morning mist"},{t:"190. ภูเขาหิมะ", v:"Snow mountain"},
+            {t:"191. ถ้ำน้ำแข็ง", v:"Ice cave"},{t:"192. ถ้ำหิน", v:"Limestone cave"},{t:"193. น้ำตกป่า", v:"Forest waterfall"},{t:"194. โอเอซิส", v:"Oasis"},{t:"195. พีระมิด", v:"Pyramids"},
+            {t:"196. หอไอเฟล", v:"Eiffel tower"},{t:"197. โตเกียวทาวเวอร์", v:"Tokyo tower"},{t:"198. สะพานโกลเดนเกต", v:"Golden gate"},{t:"199. ตึกระฟ้า", v:"Skyscraper window"},{t:"200. โปร่งใส (PNG)", v:"Transparent background"}
+        ];
+
+        // 100 Effects
+        const effectsDB = [
+            {t:"-- เลือกเอฟเฟค --", v:""},
+            {t:"1. โบเก้", v:"Bokeh"},{t:"2. เบลอ", v:"Motion blur"},{t:"3. แฟลร์", v:"Lens flare"},{t:"4. เกรน", v:"Film grain"},{t:"5. ขอบมืด", v:"Vignette"},
+            {t:"6. ตาปลา", v:"Fisheye"},{t:"7. มาโคร", v:"Macro"},{t:"8. ทิลต์ชิฟต์", v:"Tilt-shift"},{t:"9. เหลื่อมสี", v:"Chromatic aberration"},{t:"10. ฟุ้ง", v:"Bloom"},
+            {t:"11. วิ้งๆ", v:"Sparkles"},{t:"12. ละอองทอง", v:"Gold dust"},{t:"13. กระดาษโปรย", v:"Confetti"},{t:"14. กลีบดอกไม้", v:"Falling petals"},{t:"15. ใบไม้ร่วง", v:"Falling leaves"},
+            {t:"16. ขนนก", v:"Feathers"},{t:"17. ฟองสบู่", v:"Soap bubbles"},{t:"18. หิมะ", v:"Snow"},{t:"19. ฝน", v:"Rain"},{t:"20. ฝุ่น", v:"Dust"},
+            {t:"21. ควัน", v:"Smoke"},{t:"22. ไอน้ำ", v:"Steam"},{t:"23. ไฟลุก", v:"Fire"},{t:"24. ประกายไฟ", v:"Embers"},{t:"25. สายฟ้า", v:"Lightning"},
+            {t:"26. น้ำกระเด็น", v:"Water splash"},{t:"27. หยดน้ำ", v:"Droplets"},{t:"28. น้ำแข็งเกาะ", v:"Frost"},{t:"29. ใยแมงมุม", v:"Spider web"},{t:"30. รอยร้าว", v:"Cracked"},
+            {t:"31. สีน้ำ", v:"Watercolor"},{t:"32. สีน้ำมัน", v:"Oil painting"},{t:"33. สเก็ตช์", v:"Sketch"},{t:"34. การ์ตูน", v:"Cartoon"},{t:"35. ป๊อปอาร์ต", v:"Pop art"},
+            {t:"36. พิกเซล", v:"Pixel art"},{t:"37. โลว์โพลี", v:"Low poly"},{t:"38. ญี่ปุ่นโบราณ", v:"Ukiyo-e"},{t:"39. คอลลาจ", v:"Collage"},{t:"40. โพลารอยด์", v:"Polaroid"},
+            {t:"41. ขาวดำ", v:"Black white"},{t:"42. ซีเปีย", v:"Sepia"},{t:"43. พาสเทล", v:"Pastel"},{t:"44. สีสด", v:"Vivid"},{t:"45. สีด้าน", v:"Matte"},
+            {t:"46. วินเทจ", v:"Vintage"},{t:"47. ไซเบอร์", v:"Cyberpunk"},{t:"48. โลไฟ", v:"Lofi"},{t:"49. อินฟราเรด", v:"Infrared"},{t:"50. นีออน", v:"Neon"},
+            {t:"51. กลิช", v:"Glitch"},{t:"52. โฮโลแกรม", v:"Hologram"},{t:"53. เส้นตาราง", v:"Grid"},{t:"54. HUD", v:"HUD interface"},{t:"55. แมทริกซ์", v:"Matrix"},
+            {t:"56. เลเซอร์", v:"Laser"},{t:"57. สแกนไลน์", v:"Scanlines"},{t:"58. VHS", v:"VHS tape"},{t:"59. ภาพซ้อน", v:"Double exposure"},{t:"60. 3D แดงฟ้า", v:"Anaglyph 3D"},
+            {t:"61. เวทมนตร์", v:"Magic"},{t:"62. ออร่า", v:"Aura"},{t:"63. ปีกนางฟ้า", v:"Wings"},{t:"64. เขาปีศาจ", v:"Horns"},{t:"65. หางเงือก", v:"Mermaid"},
+            {t:"66. ตาเรืองแสง", v:"Glowing eyes"},{t:"67. ลอยตัว", v:"Levitation"},{t:"68. ประตูมิติ", v:"Portal"},{t:"69. วิญญาณ", v:"Ghost"},{t:"70. ย่อส่วน", v:"Miniature"},
+            {t:"71. ลายหินอ่อน", v:"Marble overlay"},{t:"72. ลายไม้", v:"Wood overlay"},{t:"73. สนิม", v:"Rust overlay"},{t:"74. ลายผ้า", v:"Fabric overlay"},{t:"75. กระดาษ", v:"Paper overlay"},
+            {t:"76. พลาสติก", v:"Plastic overlay"},{t:"77. ทองคำ", v:"Gold overlay"},{t:"78. เงิน", v:"Silver overlay"},{t:"79. โฮโลแกรม", v:"Holographic overlay"},{t:"80. กากเพชร", v:"Glitter overlay"},
+            {t:"81. ลายจุด", v:"Polka dot"},{t:"82. ลายทาง", v:"Stripes"},{t:"83. ตาราง", v:"Checkerboard"},{t:"84. ดอกไม้", v:"Floral"},{t:"85. ลายเสือ", v:"Leopard"},
+            {t:"86. ม้าลาย", v:"Zebra"},{t:"87. ลายทหาร", v:"Camo"},{t:"88. สก๊อต", v:"Plaid"},{t:"89. กราฟฟิตี้", v:"Graffiti"},{t:"90. สติกเกอร์", v:"Stickers"},
+            {t:"91. กรอบทอง", v:"Gold frame"},{t:"92. กรอบดอกไม้", v:"Floral frame"},{t:"93. ปกนิตยสาร", v:"Magazine cover"},{t:"94. โปสเตอร์", v:"Movie poster"},{t:"95. เงาพื้น", v:"Floor reflection"},
+            {t:"96. เงากระจก", v:"Mirror reflection"},{t:"97. เส้นสปีด", v:"Speed lines"},{t:"98. ซูมเบลอ", v:"Zoom blur"},{t:"99. หมุนเบลอ", v:"Radial blur"},{t:"100. ไม่มีเอฟเฟค", v:"Clean"}
+        ];
+
+        // 100 Lighting
+        const lightingDB = [
+            {t:"-- เลือกโทนแสง --", v:""},
+            {t:"1. ธรรมชาติ", v:"Natural light"},{t:"2. แดดจัด", v:"Direct sun"},{t:"3. แดดอุ่น", v:"Golden hour"},{t:"4. เช้า", v:"Morning light"},{t:"5. เย็น", v:"Twilight"},
+            {t:"6. ลอดต้นไม้", v:"Dappled light"},{t:"7. เมฆครึ้ม", v:"Overcast"},{t:"8. ริมหน้าต่าง", v:"Window light"},{t:"9. ย้อนแสง", v:"Backlight"},{t:"10. ทรงกลด", v:"Sun flare"},
+            {t:"11. ซอฟต์บ็อกซ์", v:"Softbox"},{t:"12. แสงแข็ง", v:"Hard light"},{t:"13. ริงไลท์", v:"Ring light"},{t:"14. แรมแบรนดท์", v:"Rembrandt"},{t:"15. บัตเตอร์ฟลาย", v:"Butterfly"},
+            {t:"16. สปลิต", v:"Split light"},{t:"17. ริมไลท์", v:"Rim light"},{t:"18. ไฮคีย์", v:"High key"},{t:"19. โลว์คีย์", v:"Low key"},{t:"20. ซิลูเอท", v:"Silhouette"},
+            {t:"21. นีออน", v:"Neon"},{t:"22. แดง", v:"Red light"},{t:"23. น้ำเงิน", v:"Blue light"},{t:"24. เขียว", v:"Green light"},{t:"25. ม่วง", v:"Purple light"},
+            {t:"26. ส้ม", v:"Orange light"},{t:"27. เขียวส้ม", v:"Teal orange"},{t:"28. แดงน้ำเงิน", v:"Red blue"},{t:"29. รุ้ง", v:"Prism"},{t:"30. โฮโลแกรม", v:"Holographic"},
+            {t:"31. เทียน", v:"Candle"},{t:"32. เตาผิง", v:"Fireplace"},{t:"33. ตะเกียง", v:"Lantern"},{t:"34. จันทร์", v:"Moonlight"},{t:"35. ดาว", v:"Starlight"},
+            {t:"36. แสงเหนือ", v:"Aurora"},{t:"37. ใต้น้ำ", v:"Underwater"},{t:"38. ในหมอก", v:"Volumetric"},{t:"39. ลำแสงเทพ", v:"God rays"},{t:"40. ไฟถนน", v:"Street light"},
+            {t:"41. ไฟห้อง", v:"Indoor bulb"},{t:"42. ไฟห้าง", v:"Mall light"},{t:"43. ออฟฟิศ", v:"Office light"},{t:"44. ตู้เย็น", v:"Fridge light"},{t:"45. จอคอม", v:"Screen glow"},
+            {t:"46. มือถือ", v:"Phone glow"},{t:"47. ไฟรถ", v:"Headlights"},{t:"48. ดิสโก้", v:"Disco"},{t:"49. ไฟประดับ", v:"Fairy lights"},{t:"50. สปอตไลท์", v:"Spotlight"},
+            {t:"51. มู่ลี่", v:"Blinds shadow"},{t:"52. ลูกไม้", v:"Lace shadow"},{t:"53. ใบไม้", v:"Leaf shadow"},{t:"54. ผ่านแก้ว", v:"Glass light"},{t:"55. สะท้อนน้ำ", v:"Water reflection"},
+            {t:"56. สะท้อนกระจก", v:"Mirror reflection"},{t:"57. แฟลชตรง", v:"Direct flash"},{t:"58. แฟลชนุ่ม", v:"Diffused flash"},{t:"59. สลัว", v:"Dim light"},{t:"60. จ้า", v:"Overexposed"},
+            {t:"61. โรแมนติก", v:"Romantic"},{t:"62. น่ากลัว", v:"Horror"},{t:"63. เศร้า", v:"Melancholic"},{t:"64. สดใส", v:"Cheerful"},{t:"65. หรูหรา", v:"Luxury"},
+            {t:"66. ลึกลับ", v:"Mysterious"},{t:"67. อนาคต", v:"Futuristic"},{t:"68. วินเทจ", v:"Vintage"},{t:"69. แฟชั่น", v:"Fashion"},{t:"70. เย็น", v:"Cool light"},
+            {t:"71. แบน", v:"Flat light"},{t:"72. กว้าง", v:"Broad light"},{t:"73. แคบ", v:"Short light"},{t:"74. ลูป", v:"Loop light"},{t:"75. 3 จุด", v:"Three-point"},
+            {t:"76. หอยเชลล์", v:"Clamshell"},{t:"77. ไขว้", v:"Cross light"},{t:"78. บนลงล่าง", v:"Top down"},{t:"79. ล่างขึ้นบน", v:"Bottom up"},{t:"80. 45 องศา", v:"45 degree"},
+            {t:"81. เลเซอร์", v:"Laser"},{t:"82. แบล็คไลท์", v:"Blacklight"},{t:"83. ไฟแช็ค", v:"Lighter"},{t:"84. พลุ", v:"Fireworks"},{t:"85. ฟ้าผ่า", v:"Lightning"},
+            {t:"86. ทีวี", v:"TV glow"},{t:"87. โปรเจคเตอร์", v:"Projector"},{t:"88. ไฟฉาย", v:"Flashlight"},{t:"89. ตกดิน", v:"Sunset"},{t:"90. รุ่งอรุณ", v:"Sunrise"},
+            {t:"91. เอ็กซ์เรย์", v:"X-ray"},{t:"92. ความร้อน", v:"Thermal"},{t:"93. อินฟราเรด", v:"Infrared"},{t:"94. เรืองแสง", v:"Bioluminescent"},{t:"95. กลิช", v:"Glitch light"},
+            {t:"96. กระพริบ", v:"Strobe"},{t:"97. ฟิล์มนัวร์", v:"Film noir"},{t:"98. เวเปอร์เวฟ", v:"Vaporwave"},{t:"99. ศักดิ์สิทธิ์", v:"Ethereal"},{t:"100. ภาพยนตร์", v:"Cinematic"}
+        ];
+
+        // 100 Fonts (Thai)
+        const fontStylesDB = [
+            {t:"-- เลือกฟอนต์ --", v:"Standard Font"},
+            {t:"1. โมเดิร์น หนา", v:"Modern Bold"},{t:"2. มินิมอล บาง", v:"Minimalist Thin"},{t:"3. เรียบง่าย", v:"Helvetica Style"},{t:"4. มาตรฐาน หนา", v:"Arial Bold"},{t:"5. เรขาคณิต", v:"Futura"},
+            {t:"6. พรีเมียม", v:"Gotham"},{t:"7. กระแทกตา", v:"Impact"},{t:"8. ปลายมน", v:"Rounded"},{t:"9. ตัวแคบ", v:"Condensed"},{t:"10. ตัวกว้าง", v:"Expanded"},
+            {t:"11. ทางการ", v:"Times New Roman"},{t:"12. แฟชั่น", v:"Bodoni"},{t:"13. หรูหรา", v:"Didot"},{t:"14. คลาสสิค", v:"Garamond"},{t:"15. มีเชิงหนา", v:"Slab Serif"},
+            {t:"16. พิมพ์ดีด", v:"Typewriter"},{t:"17. งานแต่ง", v:"Elegant Script"},{t:"18. ย้อนยุค", v:"Chunky Serif"},{t:"19. ตัดกันสูง", v:"High Contrast"},{t:"20. โบราณ", v:"Old English"},
+            {t:"21. ลายเซ็น", v:"Signature"},{t:"22. พู่กัน", v:"Brush Script"},{t:"23. วิจิตร", v:"Calligraphy"},{t:"24. น่ารัก", v:"Cute Hand"},{t:"25. หวัดๆ", v:"Messy Hand"},
+            {t:"26. เมจิก", v:"Marker Pen"},{t:"27. ชอล์ก", v:"Chalkboard"},{t:"28. กราฟฟิตี้", v:"Graffiti"},{t:"29. ตัวเขียน", v:"Cursive"},{t:"30. วาดเล่น", v:"Doodle"},
+            {t:"31. นีออน", v:"Neon"},{t:"32. สามมิติ", v:"3D Block"},{t:"33. บับเบิ้ล", v:"Bubble"},{t:"34. 8-บิท", v:"Pixel"},{t:"35. กลิช", v:"Glitch"},
+            {t:"36. ไซไฟ", v:"Sci-Fi"},{t:"37. สยองขวัญ", v:"Horror"},{t:"38. คาวบอย", v:"Western"},{t:"39. 80s", v:"Retro 80s"},{t:"40. 70s", v:"Retro 70s"},
+            {t:"41. ทหาร", v:"Stencil"},{t:"42. ตรายาง", v:"Stamp"},{t:"43. กรันจ์", v:"Grunge"},{t:"44. เมทัล", v:"Metal Band"},{t:"45. การ์ตูน", v:"Comic Book"},
+            {t:"46. เกมตู้", v:"Arcade"},{t:"47. นาฬิกา", v:"Digital Clock"},{t:"48. แมทริกซ์", v:"Matrix Code"},{t:"49. LCD", v:"LCD"},{t:"50. ดอท", v:"Dot Matrix"},
+            {t:"51. ทอง", v:"Gold"},{t:"52. เงิน", v:"Silver"},{t:"53. โครเมียม", v:"Chrome"},{t:"54. ไม้", v:"Wood"},{t:"55. หิน", v:"Stone"},
+            {t:"56. น้ำแข็ง", v:"Ice"},{t:"57. ไฟ", v:"Fire"},{t:"58. น้ำ", v:"Water"},{t:"59. สไลม์", v:"Slime"},{t:"60. ลูกกวาด", v:"Candy"},
+            {t:"61. ช็อคโกแลต", v:"Chocolate"},{t:"62. คุกกี้", v:"Cookie"},{t:"63. ลูกโป่ง", v:"Balloon"},{t:"64. เมฆ", v:"Cloud"},{t:"65. ควัน", v:"Smoke"},
+            {t:"66. หญ้า", v:"Grass"},{t:"67. ดอกไม้", v:"Floral"},{t:"68. กระดูก", v:"Bone"},{t:"69. ไฟฟ้า", v:"Electric"},{t:"70. พลาสติก", v:"Plastic"},
+            {t:"71. กระดาษตัด", v:"Paper Cut"},{t:"72. พับกระดาษ", v:"Origami"},{t:"73. เงา", v:"Shadow"},{t:"74. เส้นขอบ", v:"Outline"},{t:"75. เส้นประ", v:"Dotted"},
+            {t:"76. ลายทาง", v:"Striped"},{t:"77. ไล่สี", v:"Gradient"},{t:"78. สีรุ้ง", v:"Rainbow"},{t:"79. ใส", v:"Transparent"},{t:"80. กระจก", v:"Mirror"},
+            {t:"81. ไทยโมเดิร์น", v:"Thai Modern"},{t:"82. ไทยเดิม", v:"Thai Traditional"},{t:"83. พู่กันจีน", v:"Chinese Brush"},{t:"84. ญี่ปุ่น", v:"Japanese Style"},{t:"85. อาหรับ", v:"Arabic Style"},
+            {t:"86. เซลติก", v:"Celtic"},{t:"87. ไวกิ้ง", v:"Viking"},{t:"88. รัสเซีย", v:"Russian"},{t:"89. กรีก", v:"Greek"},{t:"90. ชนเผ่า", v:"Tribal"},
+            {t:"91. นิตยสาร", v:"Magazine"},{t:"92. หนังสือพิมพ์", v:"Newspaper"},{t:"93. สตาร์ทอัพ", v:"Tech Startup"},{t:"94. แบรนด์หรู", v:"Luxury Brand"},{t:"95. เสื้อกีฬา", v:"Sports Jersey"},
+            {t:"96. มหาวิทยาลัย", v:"Varsity"},{t:"97. โค้ด", v:"Coding"},{t:"98. ใบเสร็จ", v:"Receipt"},{t:"99. ป้าย", v:"Label"},{t:"100. คลาสสิค", v:"Classic"}
+        ];
+
+        // 100 Text FX (Thai)
+        const textFxDB = [
+            {t:"-- เลือกเอฟเฟค --", v:"Flat"},
+            {t:"1. เงาตกกระทบ", v:"Drop Shadow"},{t:"2. เงาฟุ้ง", v:"Soft Shadow"},{t:"3. เงายาว", v:"Long Shadow"},{t:"4. ขอบขาว", v:"White Outline"},{t:"5. ขอบดำ", v:"Black Outline"},
+            {t:"6. ขอบทอง", v:"Gold Outline"},{t:"7. นีออน", v:"Neon Glow"},{t:"8. เรืองแสงนอก", v:"Outer Glow"},{t:"9. เรืองแสงใน", v:"Inner Glow"},{t:"10. เงาใน", v:"Inner Shadow"},
+            {t:"11. ผิวทอง", v:"Gold Texture"},{t:"12. ผิวเงิน", v:"Silver Texture"},{t:"13. ผิวทองแดง", v:"Bronze Texture"},{t:"14. โรสโกลด์", v:"Rose Gold"},{t:"15. โครเมียม", v:"Chrome"},
+            {t:"16. โลหะขัด", v:"Brushed Metal"},{t:"17. สนิม", v:"Rusty"},{t:"18. ไม้", v:"Wood"},{t:"19. หิน", v:"Stone"},{t:"20. หินอ่อน", v:"Marble"},
+            {t:"21. แก้วใส", v:"Clear Glass"},{t:"22. แก้วฝ้า", v:"Frosted Glass"},{t:"23. พลาสติกเงา", v:"Glossy Plastic"},{t:"24. พลาสติกด้าน", v:"Matte Plastic"},{t:"25. หนัง", v:"Leather"},
+            {t:"26. ผ้าปัก", v:"Fabric"},{t:"27. ยีนส์", v:"Denim"},{t:"28. กระดาษ", v:"Paper"},{t:"29. ลัง", v:"Cardboard"},{t:"30. ชอล์ก", v:"Chalk"},
+            {t:"31. 3D นูน", v:"3D Extrusion"},{t:"32. 3D ลอย", v:"Floating 3D"},{t:"33. ปั๊มนูน", v:"Emboss"},{t:"34. แกะสลัก", v:"Engrave"},{t:"35. เจียระไน", v:"Bevel"},
+            {t:"36. เปอร์สเปกทีฟ", v:"Perspective"},{t:"37. โค้ง", v:"Curved"},{t:"38. คลื่น", v:"Wavy"},{t:"39. กลิช", v:"Glitch"},{t:"40. พิกเซล", v:"Pixelated"},
+            {t:"41. เบลอ", v:"Blur"},{t:"42. ละลาย", v:"Melted"},{t:"43. หั่น", v:"Sliced"},{t:"44. แตก", v:"Shattered"},{t:"45. พองลม", v:"Inflated"},
+            {t:"46. ไล่สีเส้น", v:"Linear Gradient"},{t:"47. ไล่สีวง", v:"Radial Gradient"},{t:"48. รุ้ง", v:"Rainbow"},{t:"49. พาสเทล", v:"Pastel"},{t:"50. นีออนสี", v:"Neon Color"},
+            {t:"51. แพทเทิร์น", v:"Pattern Fill"},{t:"52. ลายจุด", v:"Polka Dot"},{t:"53. ลายทาง", v:"Stripes"},{t:"54. ดอกไม้", v:"Floral"},{t:"55. ทหาร", v:"Camo"},
+            {t:"56. เสือ", v:"Leopard"},{t:"57. อวกาศ", v:"Galaxy"},{t:"58. ไฟ", v:"Fire Fill"},{t:"59. น้ำ", v:"Water Fill"},{t:"60. กากเพชร", v:"Glitter"},
+            {t:"61. เปียก", v:"Wet"},{t:"62. น้ำแข็ง", v:"Frozen"},{t:"63. ไฟลุก", v:"Burning"},{t:"64. ควัน", v:"Smoky"},{t:"65. ไฟฟ้า", v:"Electric"},
+            {t:"66. ตะไคร่", v:"Mossy"},{t:"67. เลอะ", v:"Dirty"},{t:"68. เลือด", v:"Bloody"},{t:"69. สไลม์", v:"Slime"},{t:"70. ฝุ่น", v:"Dusty"},
+            {t:"71. สะท้อนพื้น", v:"Reflection"},{t:"72. กระจก", v:"Mirror"},{t:"73. สปอตไลท์", v:"Spotlight"},{t:"74. ย้อนแสง", v:"Backlight"},{t:"75. ลำแสงเทพ", v:"God Rays"},
+            {t:"76. วอลลุ่ม", v:"Volumetric"},{t:"77. แฟลร์", v:"Lens Flare"},{t:"78. วิ้งๆ", v:"Sparkle"},{t:"79. ขอบเรืองแสง", v:"Glow Outline"},{t:"80. ขอบเงา", v:"Shadow Outline"},
+            {t:"81. กล่องดำ", v:"Black Box"},{t:"82. กล่องขาว", v:"White Box"},{t:"83. กล่องใส", v:"Transparent Box"},{t:"84. กล่องเบลอ", v:"Blurred Box"},{t:"85. สติกเกอร์", v:"Sticker"},
+            {t:"86. ริบบิ้น", v:"Ribbon"},{t:"87. เทป", v:"Tape"},{t:"88. แปรง", v:"Brush"},{t:"89. บอลลูน", v:"Speech Bubble"},{t:"90. ป้ายไฟ", v:"Neon Sign"},
+            {t:"91. พิมพ์เก่า", v:"Vintage Print"},{t:"92. สกรีน", v:"Halftone"},{t:"93. ดินสอ", v:"Sketch"},{t:"94. สติกเกอร์", v:"Sticker Look"},{t:"95. อาร์ม", v:"Patch"},
+            {t:"96. ตรายาง", v:"Stamp"},{t:"97. สเปรย์", v:"Stencil"},{t:"98. ล่องหน", v:"Invisible"},{t:"99. ภาพซ้อน", v:"Double"},{t:"100. ถมดำ", v:"Solid Black"}
+        ];
+
+        // ==================================================================
+        // LOGIC
+        // ==================================================================
+
+        function populate(id, db) {
+            const el = document.getElementById(id);
+            el.innerHTML = "";
+            db.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.v;
+                opt.innerText = item.t;
+                el.appendChild(opt);
+            });
+        }
+
+        window.onload = function() {
+            populate('modelType', modelsDB);
+            populate('bgSelect', backgroundsDB);
+            populate('effects', effectsDB);
+            populate('fontStyle', fontStylesDB);
+            populate('textEffect', textFxDB);
+            populate('lighting', lightingDB);
+        }
+
+        function updateBgInput() { 
+            const sel = document.getElementById('bgSelect'); 
+            const inp = document.getElementById('bgInput'); 
+            if(sel.value) inp.value = sel.value; 
+        }
+
+        function randomBackground() { 
+             const randomIndex = Math.floor(Math.random() * backgroundsDB.length);
+             const choice = backgroundsDB[randomIndex];
+             document.getElementById('bgSelect').value = choice.v;
+             document.getElementById('bgInput').value = choice.v;
+        }
+
+        function toggleTextSection() {
+            const isChecked = document.getElementById('enableText').checked;
+            const controlDiv = document.getElementById('textControls');
+            if (isChecked) {
+                controlDiv.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                controlDiv.classList.add('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function generateGodPrompt() {
+            const product = document.getElementById('productName').value || "Product";
+            const detail = document.getElementById('productDetail').value || "";
+            const model = document.getElementById('modelType').value;
+            const action = document.getElementById('actionPose').value || "holding product";
+            const lighting = document.getElementById('lighting').value;
+            const effect = document.getElementById('effects').value;
+            const ar = document.getElementById('aspectRatio').value;
+            const background = document.getElementById('bgInput').value || "Clean studio background";
+            const fileP = document.getElementById('fileProduct').value.split('\\').pop() || "product_ref.jpg";
+            const fileM = document.getElementById('fileModel').value.split('\\').pop() || "model_ref.jpg";
+
+            const isTextEnabled = document.getElementById('enableText').checked;
+            const headline = document.getElementById('headline').value;
+            const font = document.getElementById('fontStyle').value;
+            const textFx = document.getElementById('textEffect').value;
+
+            // 1. PRODUCT
+            let prompt = `(Masterpiece, Best Quality, 8K), Commercial Product Photography of ${product} (${detail}), `;
+            prompt += `(Exact visual match to reference image:1.8), (Unchanged product design:1.8), (Hyper-realistic:1.6), `; 
+
+            // 2. MODEL (FULL BODY FIX)
+            // Fix #7: Force full body with strong weights
+            prompt += `${model ? `Featuring ${model}, (full body shot showing head to toe:1.6), (wide angle view:1.5), (shoes visible:1.4), ` : ""} Action: ${action}, (product realistically scaled to human body size:1.5), (naturally held in hands:1.4). `;
+
+            // 3. ATMOSPHERE & NATURAL VIBE (FIX #8)
+            // Fix #8: "Natural Vibe" injection
+            prompt += `Background: ${background}. Lighting: ${lighting}. Effects: ${effect}. `;
+            prompt += `(Authentic user review style:1.4), (Candid shot:1.3), (Natural lifestyle vibe:1.3), (Not too polished:1.2). `;
+
+            // 4. TEXT
+            if(isTextEnabled && headline) {
+                prompt += `(Render exact text "${headline}":1.8), (inscription "${headline}":1.8), `;
+                prompt += `(Spelled correctly:1.6), (No typos:1.6), (Legible text:1.6), `;
+                prompt += `Typography: ${font}, Effect: ${textFx}, (Clear text overlay:1.5). `;
+            }
+
+            prompt += `Sharp focus, Professional color grading.`;
+
+            let negPrompt = "cropped, cut off, out of frame, (cropped body:1.7), (knees cut off:1.7), (waist up shot:1.6), distorted product, wrong logo, bad anatomy, blurry, low quality, messy, ugly, deformed, (oversized product:1.6), (giant object:1.6)";
+            // Fix #8: Prevent "Fake AI" look
+            negPrompt += ", (oversaturated:1.4), (plastic skin:1.4), (3d render:1.4), (fake looking:1.4)";
+            
+            if(isTextEnabled) {
+                negPrompt += ", (gibberish text:1.8), (misspelled:1.8), (missing letters:1.8), (extra letters:1.8), (blurry font:1.6), (illegible:1.6), (watermark:1.5)";
+            }
+
+            const json = {
+                "engine_mode": "Nanon Banana / Whisk",
+                "control_net_logic": {
+                    "product_fidelity": "100% Strict",
+                    "layers": [
+                        { "type": "reference_only", "image": fileP, "weight": 1.8, "mode": "control_net_important" },
+                        { "type": "canny_edge", "image": fileP, "weight": 1.2 }
+                    ]
+                },
+                "prompt_content": {
+                    "positive_prompt": prompt,
+                    "negative_prompt": negPrompt,
+                },
+                "text_engine_config": {
+                    "enabled": isTextEnabled,
+                    "strict_mode": true,
+                    "content": isTextEnabled ? headline : null,
+                    "instruction": "Render text exactly as typed."
+                },
+                "settings": {
+                    "aspect_ratio": ar,
+                    "cfg_scale": 10.0,
+                    "steps": 50
+                },
+                "assets": {
+                    "product_filename": fileP,
+                    "model_filename": fileM
+                }
+            };
+
+            document.getElementById('jsonOutput').value = JSON.stringify(json, null, 4);
+        }
+
+        function copyToClipboard() {
+            const el = document.getElementById("jsonOutput");
+            el.select();
+            document.execCommand("copy");
+            alert("✅ คัดลอก JSON เรียบร้อย (Complete Edition)");
+        }
+    </script>
+</body>
+</html>
